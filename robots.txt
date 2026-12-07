@@ -1,0 +1,5 @@
+# Política GMBH (Estándar SEO 2.0, punto 13): búsqueda y entrenamiento permitidos.
+User-agent: *
+Allow: /
+
+Sitemap: https://marola.mx/sitemap.xml
