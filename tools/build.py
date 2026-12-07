@@ -2,7 +2,7 @@
 Uso: python3 tools/build.py   (desde la raíz del repo)"""
 import re, json, datetime, html
 S=open('src/index.html',encoding='utf-8').read()
-DOM='https://marola.mx'
+DOM='https://marolasushi.mx'
 SEO={
  'es':dict(path='/',title='Sushi y raw bar en Playa del Carmen | Marola',
    desc='Marola Sushi: crudos, crispy rice flameado, hand rolls y cocteles con yuzu en Calle 38, Playa del Carmen. Jueves a lunes de 17:00 a 24:00.'),
