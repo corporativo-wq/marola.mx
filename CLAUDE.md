@@ -1,6 +1,6 @@
 # marolasushi.mx — sitio de Marola Sushi (Playa del Carmen)
 
-Dominio: marolasushi.mx (GoDaddy; marola.mx no estaba disponible). Repo: corporativo-wq/marola.mx. Publica con **GitHub Pages** desde `main` (raíz), igual que ambymu.mx, muburgers.mx y papayaslice.com.
+Dominio: marolasushi.mx (registrado en Wix, DNS apuntando a GitHub; marola.mx no estaba disponible). Repo: corporativo-wq/marola.mx. Publica con **GitHub Pages** desde `main` (raíz), igual que ambymu.mx, muburgers.mx y papayaslice.com.
 Sigue el "Estándar SEO GMBH 2.0" (Drive, aprobado por Fernando el 29 oct 2026).
 
 ## Cómo cambiar algo
