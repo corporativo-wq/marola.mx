@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetario de barra · Marola Sushi</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F0E2,#173830);--bg2:light-dark(#FBF8F1,#1E4639);--ink:light-dark(#245A51,#F6F0E2);--ink2:light-dark(#2C6E63,#DCEBE4);
+--soft:light-dark(rgba(36,90,81,.72),rgba(246,240,226,.72));--line:light-dark(rgba(36,90,81,.55),rgba(246,240,226,.5));--line2:light-dark(rgba(36,90,81,.16),rgba(246,240,226,.16));
+--coral:#E58A7E;--coralink:light-dark(#B4574B,#F0A79D);--green:#2C6E63;--onGreen:#F6F0E2;
+--s:"Bodoni Moda",Didot,Georgia,serif;--b:"Outfit",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:var(--s);font-weight:600;font-variation-settings:"opsz" 40;margin:0;line-height:1.05;letter-spacing:-.01em}
+.logo-d{display:none}@media(prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:block}}
+:root[data-theme=light] .logo-l{display:block}:root[data-theme=light] .logo-d{display:none}
+:root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* encabezado */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px) 6px;max-width:1240px;margin:auto}
+.bar img{height:22px;width:auto}
+.bar .k{margin-left:auto;color:var(--soft);font-size:14px;text-align:right;line-height:1.25}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,16px);max-width:1240px;margin:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:10px 12px;border-bottom:3px solid transparent;font-size:15px;color:var(--soft);text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--coral);font-weight:500}
+.tabs .n{background:var(--coral);color:#173830;border-radius:99px;padding:0 7px;font-size:12px}
+
+/* portada */
+.hero{background:var(--green);color:var(--onGreen)}
+.hero .in{max-width:1240px;margin:auto;padding:28px max(4vw,16px) 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero h1{font-size:clamp(40px,8vw,76px);font-weight:700;font-variation-settings:"opsz" 96}
+.hero p{margin:10px 0 0;max-width:560px;opacity:.9}
+.hero img{width:clamp(90px,16vw,150px);opacity:.95;filter:brightness(0) invert(94%) sepia(9%) saturate(300%) hue-rotate(5deg)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 70px}
+.find{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--bg2);padding:0 14px;min-height:54px;border-radius:14px}
+.find input{flex:1;border:0;background:none;font-size:18px;padding:12px 0;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);border-radius:99px;padding:9px 15px;font-size:15px;min-height:44px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.6;margin-left:5px;font-size:13px}
+.sec{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec h2{font-size:clamp(30px,4.6vw,46px)}.sec span{color:var(--soft);font-size:14px}
+.sec-n{margin:-6px 0 14px;color:var(--soft);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;transition:border-color .2s,transform .2s;min-height:96px}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card svg{width:64px;height:76px}
+.card h3{font-size:22px}
+.card p{margin:5px 0 0;color:var(--soft);font-size:14px;line-height:1.3}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-top:6px;border:1px solid var(--coral);color:var(--coralink)}
+.empty{padding:40px 0;color:var(--soft)}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+
+/* ficha */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.sh-top .x{min-height:44px;font-size:15px;padding-right:10px}
+.sh-top .nav{margin-left:auto;display:flex;gap:6px}
+.sh-top .nav button{min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:12px;font-size:20px}
+.spec{max-width:1100px;margin:auto;padding:24px max(4vw,16px) 80px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,52px)}
+.art{background:var(--green);border-radius:22px;display:grid;place-items:center;aspect-ratio:4/5;position:sticky;top:84px;overflow:hidden}
+.art svg{width:58%;height:auto}
+.art .pr{position:absolute;left:18px;bottom:14px;color:var(--onGreen);font-family:var(--s);font-size:28px;font-weight:600}
+.kick{font-size:14px;color:var(--coralink);margin:0 0 8px;font-weight:500}
+.spec h2{font-size:clamp(46px,8vw,84px);font-weight:700;font-variation-settings:"opsz" 96}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+.note{border-left:3px solid var(--coral);padding:9px 13px;margin-top:16px;background:var(--bg2);border-radius:0 10px 10px 0}
+.note a,.tbl a{color:var(--coralink);text-underline-offset:3px}
+.blk{margin-top:26px}
+.blk h3{font-family:var(--b);font-weight:500;font-size:14px;background:var(--green);color:var(--onGreen);padding:8px 12px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:18px}
+.tbl td.q{text-align:right;white-space:nowrap;font-weight:600;font-family:var(--s);font-size:20px}
+.tbl td.q small{display:block;font:400 13px var(--b);color:var(--soft)}
+.mult{display:flex;gap:4px;align-items:center}
+.mult button{min-width:42px;min-height:36px;border:1px solid rgba(246,240,226,.5);border-radius:8px;color:inherit;font-size:14px}
+.mult button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#173830}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:13px 6px;border-bottom:1px solid var(--line2);font-size:18px}
+.steps li::before{content:counter(s);font:600 28px/1 var(--s);color:var(--coral)}
+.crit{border:2px solid var(--coral);border-radius:14px;padding:14px 18px 6px;margin-top:26px}
+.crit h3{font:500 14px var(--b);color:var(--coralink);margin-bottom:6px}
+.crit ul,.flag ul{margin:0;padding-left:18px}.crit li{margin-bottom:8px}
+.flag{border:1.5px dashed var(--coralink);border-radius:14px;padding:12px 18px;margin-top:22px;color:var(--soft)}
+.flag b{color:var(--coralink);font-weight:500;font-size:14px}
+@media(max-width:760px){.spec{grid-template-columns:1fr}.art{position:static;aspect-ratio:16/10}.art svg{width:auto;height:72%}}
+
+/* repasar */
+.quiz{max-width:640px;margin:10px auto 0}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.score{font-size:14px;color:var(--soft)}
+.flash{border:1.5px solid var(--line);background:var(--bg2);border-radius:20px;overflow:hidden}
+.flash .art{position:static;aspect-ratio:16/9;border-radius:0}
+.flash .art svg{width:auto;height:70%}
+.flash .in{padding:20px}
+.flash h2{font-size:clamp(36px,7vw,56px);font-weight:700}
+.ask{color:var(--soft);margin:8px 0 0}
+.ans{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);border-radius:12px;padding:12px 18px;min-height:48px;font-size:15px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.cor{background:var(--coral);border-color:var(--coral);color:#173830}
+
+/* reglas y pendientes */
+.rules{max-width:820px;counter-reset:r;list-style:none;padding:0;margin:16px 0 0}
+.rules li{counter-increment:r;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.rules li::before{content:counter(r);font:600 38px/1 var(--s);color:var(--coral);grid-row:span 2}
+.rules b{font-size:18px;line-height:1.3;font-weight:500}.rules span{color:var(--soft)}
+.intro{max-width:720px;color:var(--soft);margin:6px 0 0}
+.rev .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.rev a{font:600 24px/1.1 var(--s);color:var(--ink)}
+.rev ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+.rev .pg{color:var(--soft);font-size:13px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <img class="logo-l" src="../img/wm_green.png" alt="Marola">
+    <img class="logo-d" src="../img/wm_cream.png" alt="Marola">
+    <span class="k" id="vcount">Recetario de barra</span>
+  </div>
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#recetas" data-v="recetas">Recetas</a>
+    <a href="#bottomless" data-v="bottomless">Bottomless</a>
+    <a href="#repasar" data-v="repasar">Repasar</a>
+    <a href="#reglas" data-v="reglas">Reglas de barra</a>
+    <a href="#revisar" data-v="revisar">Por confirmar <span class="n" id="nrev">0</span></a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="in">
+    <div><h1>Recetario de barra</h1>
+    <p>Todo lo que sale de la barra de Marola, medido. Busca el trago, abre la ficha y sigue los pasos. Medidas en onzas con su equivalente en mililitros.</p></div>
+    <img src="../img/ola_green.png" alt="">
+  </div>
+</section>
+
+<main>
+<section id="v-recetas">
+  <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Busca trago o ingrediente" autocomplete="off" aria-label="Buscar"></label>
+  <div class="chips" id="chips" role="group" aria-label="Familias"></div>
+  <div id="list"></div>
+</section>
+
+<section id="v-bottomless" hidden>
+  <div class="sec"><h2>Bottomless</h2><span>Barra sin fondo · 399 por persona</span></div>
+  <ol class="rules" id="brules"></ol>
+  <div id="blist" style="margin-top:28px"></div>
+</section>
+
+<section id="v-repasar" hidden>
+  <div class="quiz">
+    <div class="qhead"><div class="chips" id="qchips" style="margin:0"></div><span class="score" id="score"></span></div>
+    <div class="flash" id="flash"></div>
+  </div>
+</section>
+
+<section id="v-reglas" hidden>
+  <div class="sec"><h2>Lo que no se hace</h2><span>manual de barra del grupo</span></div>
+  <p class="intro">Las 16 reglas del manual de bartenders del grupo, en corto. Léelas antes de tu primer turno.</p>
+  <ol class="rules" id="rules"></ol>
+</section>
+
+<section id="v-revisar" hidden>
+  <div class="sec"><h2>Por confirmar</h2><span id="revc"></span></div>
+  <p class="intro">Fichas con medidas propuestas que la barra tiene que probar y confirmar. Cuando se fijen, se quitan de esta lista.</p>
+  <div class="rev" id="rev"></div>
+</section>
+</main>
+
+<div id="sheet" class="sheet" tabindex="-1" style="outline:none" hidden role="dialog" aria-modal="true" aria-labelledby="sh-name"></div>
+
+<script>
+{
+const CATS=[["casa","Coctelería de la casa"],["fluffy","Fluffy"],["spritz","Spritz y highballs"],["carajillos","Carajillos"],["sake","Sake"],["chela","Cerveza y sin alcohol"],["bottomless","Solo Bottomless"],["prep","Prep: jarabes y jugos"]];
+const CATN=Object.fromEntries(CATS);
+const CONF="Medidas propuestas: probar en barra y confirmar con Fernando.";
+// vaso: rocas | highball | copa | vino | globo | sakera | cognac | tarro | botella
+const R=[
+{id:"margarita-yuzu",n:"Margarita Yuzu",cat:"casa",p:"210",c:"#E58A7E",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Tequila 7 Leguas blanco","1 1/2 oz"],["Jugo de yuzu (Yuzuya, botella grande)","1/2 oz"],["Jugo de limón amarillo, colado","1 oz"],["Jarabe natural","3/4 oz"]],
+ gar:[["Escarchado de sal fina en medio borde",""],["Piel de limón amarillo",""]],
+ pasos:["Escarcha medio borde del vaso con sal fina y llénalo de hielo.","En la coctelera: tequila, yuzu, limón y jarabe.","Llena de hielo y agita fuerte 10 segundos.","Cuela sobre el hielo nuevo del vaso.","Exprime la piel de limón encima y déjala dentro."],
+ crit:["El yuzu es caro: se mide siempre con jigger, nunca a ojo.","Es el más vendido de la barra: tiene que salir igual en los dos turnos."],
+ nota:"Receta fijada por Fernando el 12 dic."},
+{id:"whisky-sour-yuzu",n:"Whisky Sour Yuzu",cat:"casa",p:"200",c:"#ECD68C",vaso:"rocas",tam:"Vaso old fashioned",tec:"Dry shake y shake",hielo:"Un cubo grande o hielo nuevo",
+ ing:[["Jack Daniel's","1 1/2 oz"],["Jugo de yuzu","1/2 oz"],["Jugo de limón amarillo","1 oz"],["Jarabe natural","3/4 oz"],["Clara de huevo","3/4 oz"],["Amargo de Angostura","3 gotas"]],
+ gar:[["Las 3 gotas de Angostura dibujadas sobre la espuma",""],["Piel de limón amarillo",""]],
+ pasos:["En la coctelera: whisky, yuzu, limón, jarabe y clara.","Agita sin hielo 10 segundos para hacer la espuma (dry shake).","Agrega hielo y agita otros 10 segundos.","Cuela doble sobre hielo en el vaso.","Pon las gotas de amargo sobre la espuma y la piel de limón."],
+ crit:["Si el cliente no quiere huevo, se hace sin clara; avisa que no lleva espuma."],
+ nota:"Regla de la casa (Fernando, 12 dic): todo lo que lleva yuzu lleva 1/2 oz de yuzu, 1 oz de limón amarillo y 3/4 oz de jarabe.",rev:["Whisky en 1 1/2 oz para quedar bajo el 30% de costo: confirmar en prueba."]},
+{id:"highball-yuzu",n:"Highball de yuzu",cat:"spritz",p:"170",c:"#C8E2D6",vaso:"highball",tam:"Vaso highball",tec:"Build",hielo:"Vaso lleno de hielo hasta el borde",
+ ing:[["Jack Daniel's","1 1/2 oz"],["Jugo de yuzu","1/4 oz"],["Jarabe natural","1/4 oz"],["Agua mineral muy fría","4 oz"]],
+ gar:[["Piel de limón amarillo, larga",""]],
+ pasos:["Llena el vaso de hielo hasta el borde.","Sirve whisky, yuzu y jarabe y da 10 vueltas con la cuchara para enfriar.","Completa con el agua mineral resbalando por la cuchara para no perder burbuja.","Una sola vuelta suave de abajo hacia arriba y la piel de limón."],
+ crit:["La burbuja es el trago: mineral recién abierta y bien fría."],
+ nota:"Excepción a la regla de 1/2 oz: aquí el yuzu va en 1/4 oz para no tapar el whisky.",rev:["Fernando lo prueba así (12 dic)."]},
+{id:"mezcalina-jamaica",n:"Mezcalina de Jamaica",cat:"casa",p:"220",c:"#C4546E",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Mezcal Luna Maguey espadín joven","2 oz"],["Jarabe de jamaica especiada","1 oz"],["Jugo de limón","3/4 oz"]],
+ gar:[["Escarchado de sal de gusano en medio borde",""],["Rodaja de piña o flor de jamaica hidratada",""]],
+ pasos:["Escarcha medio borde con sal de gusano y llena de hielo.","En la coctelera: mezcal, jarabe de jamaica y limón.","Agita fuerte 10 segundos.","Cuela sobre el hielo del vaso y adorna."],
+ crit:["Prueba el jarabe al empezar el turno: si huele a tepache, se tira y se usa lote nuevo."],
+ rev:[CONF,"Confirmar si va con limón verde o amarillo.","Falta el costo de la botella de Luna Maguey para confirmar el 220."]},
+{id:"sake-fresa",n:"Sake Fresa",cat:"casa",p:"190",c:"#F2AAAA",vaso:"copa",tam:"Copa coupé",tec:"Muddle, shake y doble colado",hielo:"Sin hielo en la copa",
+ ing:[["Sake Ozeki Junmai","2 oz"],["Fresas frescas","3 piezas"],["Jugo de limón amarillo","3/4 oz"],["Jarabe natural","1/2 oz"]],
+ gar:[["Media fresa en el borde",""]],
+ pasos:["Enfría la copa con hielo y agua.","Machaca las fresas en la coctelera con el jarabe.","Agrega sake y limón, llena de hielo y agita 10 segundos.","Tira el hielo de la copa y cuela doble (colador y colador fino).","Media fresa en el borde."],
+ crit:["Si no hay fresa fresca, no sale: avisar a piso para que no la ofrezcan."],
+ rev:["Por probar en barra (Fernando, 12 dic)."]},
+{id:"gin-tonic-japones",n:"Gin Tonic japonés",cat:"casa",p:"220",c:"#D6E8CE",vaso:"globo",tam:"Copa globo",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["Gin Beefeater 24","1 1/2 oz"],["Jugo de yuzu","1/2 oz"],["Agua tónica","5 oz"],["Jengibre fresco en láminas","2 láminas"],["Pepino en tiras largas","3 tiras"]],
+ gar:[["Tira de pepino pegada a la copa",""],["Lámina de jengibre",""]],
+ pasos:["Llena la copa de hielo y gira para enfriarla; tira el agua.","Acomoda el pepino por dentro de la copa y el jengibre entre el hielo.","Sirve el gin y el yuzu.","Completa con la tónica resbalando por la cuchara.","Una vuelta suave de abajo hacia arriba."],
+ crit:["Tónica recién abierta. La copa se sirve llena de hielo, nunca a medias."],
+ rev:[CONF]},
+{id:"negroni",n:"Negroni (fuera de carta)",cat:"casa",p:"190",c:"#C44846",vaso:"rocas",tam:"Vaso old fashioned",tec:"Stir",hielo:"Un cubo grande",
+ ing:[["Gin Beefeater 24","1 oz"],["Campari","1 oz"],["Vermut Martini Rosso","1 oz"]],
+ gar:[["Piel de naranja",""]],
+ pasos:["En el vaso mezclador con hielo: gin, Campari y vermut.","Mezcla con la cuchara 20 a 25 segundos.","Cuela sobre el cubo grande.","Exprime la piel de naranja encima y déjala dentro."],
+ crit:["Este es el Negroni normal, con Martini Rosso. El de Antica es el Negroni japonés."],nota:"Fuera de la carta desde el 12 dic. Se hace a 190 solo si alguien pide un Negroni normal."},
+{id:"negroni-japones",n:"Negroni japonés",cat:"casa",p:"240",c:"#962834",vaso:"rocas",tam:"Vaso old fashioned",tec:"Stir",hielo:"Un cubo grande",
+ ing:[["Gin Beefeater 24","1 oz"],["Campari","1 oz"],["Vermut Antica Formula","1 oz"],["Jugo de yuzu en atomizador","2 disparos"]],
+ gar:[["Piel de limón amarillo",""],["Perfume de yuzu sobre el trago",""]],
+ pasos:["En el vaso mezclador con hielo: gin, Campari y Antica.","Mezcla 20 a 25 segundos.","Cuela sobre el cubo grande.","Exprime la piel de limón encima.","Dos disparos del atomizador de yuzu sobre el trago, frente al cliente."],
+ crit:["El perfume de yuzu se hace en la mesa o frente al cliente: es el momento del trago."],
+ nota:"Aprobado por Fernando el 7 dic (piel de limón y atomizado de yuzu)."},
+{id:"shiro-negroni",n:"Shiro Negroni",cat:"casa",p:"210",c:"#EEE2BE",vaso:"rocas",tam:"Vaso old fashioned",tec:"Stir",hielo:"Un cubo grande",
+ ing:[["Gin Beefeater 24","1 oz"],["Martini Bianco","1 oz"],["St-Germain","1/2 oz"]],
+ gar:[["Piel de limón amarillo",""]],
+ pasos:["En el vaso mezclador con hielo: gin, Bianco y St-Germain.","Mezcla 20 a 25 segundos.","Cuela sobre el cubo grande.","Exprime la piel de limón encima y déjala dentro."],
+ crit:["Si en la prueba sale muy dulce: baja el St-Germain a 1/4 oz o agrega 2 gotas de solución salina."],
+ rev:["Primera prueba en barra: confirmar dulzor."]},
+{id:"fluffy-garibaldi",n:"Fluffy Garibaldi",cat:"fluffy",p:"190",c:"#F0965A",vaso:"highball",tam:"Vaso highball",tec:"Build",hielo:"Vaso lleno de hielo",
+ ing:[["Campari","1 1/2 oz"],["Jugo de naranja recién extraído en el Breville","5 oz"]],
+ gar:[["Media rodaja de naranja",""]],
+ pasos:["Sirve el Campari sobre el hielo.","Extrae el jugo de naranja al momento en el Breville.","Complétalo con el jugo con la espuma arriba: no se revuelve.","Media rodaja de naranja y sale de inmediato."],
+ crit:["El jugo se extrae para cada trago. Nunca jugo de jarra ni de la mañana."],
+ rev:[CONF,"Fernando lo revisa en una semana (12 dic): si no se vende, sale de la carta."]},
+{id:"fluffy-paloma",n:"Fluffy Paloma",cat:"fluffy",p:"190",c:"#F4B3A2",vaso:"highball",tam:"Vaso highball",tec:"Build",hielo:"Vaso lleno de hielo",
+ ing:[["Tequila 7 Leguas blanco","1 1/2 oz"],["Jugo de toronja recién extraído en el Breville","3 oz"],["Jugo de limón","1/2 oz"],["Jarabe natural","1/4 oz"],["Agua mineral","1 oz"],["Sal fina","1 pizca"]],
+ gar:[["Escarchado de sal en medio borde",""],["Gajo de toronja",""]],
+ pasos:["Escarcha medio borde con sal y llena de hielo.","Sirve tequila, limón, jarabe y la pizca de sal.","Extrae la toronja al momento y agrégala con su espuma.","Termina con el golpe de agua mineral: es la burbuja que la hace Fluffy.","Gajo de toronja y sale de inmediato."],
+ rev:[CONF]},
+{id:"sake-pina",n:"Sake Piña",cat:"fluffy",p:"190",c:"#F3D98A",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Sake Ozeki Junmai","2 oz"],["Jugo de piña recién extraído en el Breville","2 oz"],["Jugo de yuzu","1/2 oz"],["Jugo de limón amarillo","1 oz"],["Jarabe natural","1/2 oz"]],
+ gar:[["Hoja de piña",""]],
+ pasos:["Extrae la piña al momento.","En la coctelera: sake, piña, yuzu, limón y jarabe.","Agita 10 segundos para que levante espuma.","Cuela sobre hielo nuevo y pon la hoja de piña."],
+ rev:[CONF]},
+{id:"aperol-spritz",n:"Aperol Spritz",cat:"spritz",p:"160",c:"#F07A3C",vaso:"vino",tam:"Copa de vino",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["Aperol","1 1/2 oz"],["Espumoso (Cinzano o Kirkland)","3 oz"],["Agua mineral","1 oz"]],
+ gar:[["Media rodaja de naranja",""]],
+ pasos:["Llena la copa de hielo.","Sirve primero el espumoso, luego el Aperol (así se mezcla solo).","Termina con el agua mineral.","Media rodaja de naranja dentro."],
+ crit:["Aperol 1 1/2 oz medido: la copa es chica, no se rellena con más Aperol."],
+ nota:"Aperol 1 1/2 oz por indicación de Fernando."},
+{id:"campari-spritz",n:"Campari Spritz",cat:"spritz",p:"160",c:"#D2343C",vaso:"vino",tam:"Copa de vino",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["Campari","1 1/2 oz"],["Espumoso (Cinzano o Kirkland)","3 oz"],["Agua mineral","1 oz"]],
+ gar:[["Media rodaja de naranja",""]],
+ pasos:["Llena la copa de hielo.","Espumoso, luego Campari y al final el agua mineral.","Media rodaja de naranja dentro."]},
+{id:"bianco-spritz",n:"Bianco Spritz",cat:"spritz",p:"160",nota:"Todavía no se prueba: hacer prueba antes de recomendarlo.",c:"#F1E6C2",vaso:"vino",tam:"Copa de vino",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["Martini Bianco","1 1/2 oz"],["Espumoso (Cinzano o Kirkland)","3 oz"],["Agua mineral","1 oz"]],
+ gar:[["Rodaja de limón amarillo",""]],
+ pasos:["Llena la copa de hielo.","Espumoso, luego Martini Bianco y al final el agua mineral.","Rodaja de limón amarillo dentro."],
+ rev:[CONF]},
+{id:"st-germain-spritz",n:"St-Germain Spritz",cat:"spritz",p:"250",c:"#E9EFC9",vaso:"vino",tam:"Copa de vino",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["St-Germain","1 1/2 oz"],["Espumoso (Cinzano o Kirkland)","3 oz"],["Agua mineral","1 oz"]],
+ gar:[["Piel de limón amarillo",""]],
+ pasos:["Llena la copa de hielo.","Espumoso, luego St-Germain y al final el agua mineral.","Exprime la piel de limón encima y déjala dentro."],
+ nota:"St-Germain 1 1/2 oz por indicación de Fernando (11 dic)."},
+{id:"gin-tonic-casa",n:"Gin Tonic de la casa",cat:"spritz",p:"140",c:"#E3EEE6",vaso:"globo",tam:"Copa globo",tec:"Build",hielo:"Copa llena de hielo",
+ ing:[["Gin Diega","1 1/2 oz"],["Agua tónica","5 oz"]],
+ gar:[["Rodaja de limón",""]],
+ pasos:["Llena la copa de hielo.","Sirve el gin.","Completa con la tónica resbalando por la cuchara y una vuelta suave.","Rodaja de limón."],
+ rev:[CONF]},
+{id:"carajillo-clasico",n:"Carajillo clásico",cat:"carajillos",p:"180",c:"#8A5A3C",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Licor 43","2 oz"],["Espresso recién hecho","1 1/2 oz"]],
+ gar:[["3 granos de café",""]],
+ pasos:["Llena el vaso de hielo.","En la coctelera con hielo: Licor 43 y el espresso recién salido.","Agita fuerte 10 segundos para que haga espuma.","Cuela sobre el hielo y pon los granos de café."],
+ nota:"Misma receta que el carajillo tradicional de Mu (Fernando, 5 dic)."},
+{id:"espresso-martini",n:"Espresso Martini",cat:"casa",p:"190",c:"#784E34",vaso:"copa",tam:"Copa coupé",tec:"Shake fuerte y doble colado",hielo:"Sin hielo en la copa",
+ ing:[["Vodka","1 1/2 oz"],["Kahlúa","3/4 oz"],["Espresso recién hecho","1 oz"],["Jarabe natural","1/4 oz"]],
+ gar:[["3 granos de café sobre la espuma",""]],
+ pasos:["Enfría la copa con hielo y agua.","En la coctelera: vodka, Kahlúa, el espresso recién salido y el jarabe.","Llena de hielo y agita muy fuerte 15 segundos: la espuma es el trago.","Tira el hielo de la copa y cuela doble.","Pon los 3 granos de café sobre la espuma."],
+ crit:["El espresso siempre recién hecho; si está frío o viejo, no hace espuma."],
+ nota:"Sustituye al Carajillo de Kahlúa (12 dic). Hay que comprar vodka.",rev:[CONF]},
+{id:"carajillo-affogato",n:"Carajillo affogato",cat:"carajillos",p:"190",c:"#B48A66",vaso:"rocas",tam:"Vaso old fashioned",tec:"Build",hielo:"Sin hielo",
+ ing:[["Helado de vainilla","1 bola"],["Licor 43","1 1/2 oz"],["Espresso recién hecho","1 1/2 oz"]],
+ gar:[["Granos de café molidos encima",""]],
+ pasos:["Pon la bola de helado en el vaso frío.","Sirve el Licor 43 encima.","Vierte el espresso caliente frente al cliente."],
+ rev:[CONF]},
+{id:"carajillo-matcha",n:"Carajillo de matcha",cat:"carajillos",p:"190",c:"#8DB86A",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Licor 43","2 oz"],["Matcha","2 g"],["Agua caliente (80 °C)","1 1/2 oz"]],
+ gar:[["Polvo de matcha encima",""]],
+ pasos:["Bate el matcha con el agua caliente hasta que no tenga grumos.","Agita con el Licor 43 y hielo 10 segundos.","Cuela sobre hielo y espolvorea un poco de matcha."],
+ rev:[CONF]},
+{id:"ozeki",n:"Ozeki Junmai",cat:"sake",p:"150 / 790",c:"#F3EEDC",vaso:"sakera",tam:"Sakera de 4 oz y vasitos",tec:"Servir frío",hielo:"Sin hielo",
+ ing:[["Sake Ozeki Junmai, frío","4 oz"]],
+ gar:[],
+ pasos:["Saca la botella del refrigerador.","Llena la sakera hasta 4 oz (120 ml), medido.","Sirve con los vasitos para la mesa."],
+ crit:["Siempre 4 oz: es lo que cabe en la sakera y es lo que se cobra.","La botella (750 ml) se vende entera a 790 y rinde unas 6 sakeras."]},
+{id:"nami",n:"Nami Junmai",cat:"sake",p:"280 / 1,690",c:"#EAF0EA",vaso:"sakera",tam:"Sakera de 4 oz y vasitos",tec:"Servir frío",hielo:"Sin hielo",
+ ing:[["Sake Nami Junmai, frío","4 oz"]],
+ gar:[],
+ pasos:["Saca la botella del refrigerador.","Llena la sakera hasta 4 oz (120 ml), medido.","Sirve con los vasitos para la mesa."],
+ crit:["Se cobra a 280 la sakera, no a 160: es el sake premium de Culiacán.","La botella (750 ml) se vende entera a 1,690."]},
+{id:"michelada",n:"Michelada de la casa",cat:"chela",p:"80",nota:"Incluye 2 cuartitos de Corona (con Modelo +10). Precio de Fernando, 12 dic.",c:"#C9653E",vaso:"tarro",tam:"Tarro escarchado",tec:"Build",hielo:"Tarro con hielo",
+ ing:[["Jugo de limón","1 oz"],["Salsa inglesa","3 gotas"],["Jugo Maggi","2 gotas"],["Salsa Valentina","2 gotas"],["Sal y chile en polvo","al gusto"],["Cuartito de Corona (o Modelo +10)","2 piezas"]],
+ gar:[["Escarchado de chile en polvo",""]],
+ pasos:["Escarcha el tarro y ponle hielo.","Agrega limón, salsas y sal.","Sale con 2 cuartitos de Corona fríos; el cliente completa en la mesa."],
+ rev:[CONF]},
+{id:"ojo-rojo",n:"Ojo rojo",cat:"chela",p:"90",nota:"Incluye 2 cuartitos de Corona (con Modelo +10). Precio de Fernando, 12 dic.",c:"#B23A30",vaso:"tarro",tam:"Tarro escarchado",tec:"Build",hielo:"Tarro con hielo",
+ ing:[["Cuartito de Corona (o Modelo +10)","2 piezas"],["Clamato","3 oz"],["Jugo de limón","1/2 oz"],["Salsa inglesa","3 gotas"],["Jugo Maggi","2 gotas"],["Salsa Valentina","2 gotas"],["Sal y chile en polvo","al gusto"]],
+ gar:[["Escarchado de chile en polvo",""]],
+ pasos:["Escarcha el tarro y ponle hielo.","Clamato, limón, salsas y sal.","Sale con 2 cuartitos de Corona fríos; el cliente completa en la mesa."],
+ rev:[CONF]},
+{id:"limonada-yuzu",n:"Limonada de yuzu",cat:"chela",p:"90",c:"#F4EBA0",vaso:"highball",tam:"Vaso highball",tec:"Build",hielo:"Vaso lleno de hielo",
+ ing:[["Jugo de yuzu","1/2 oz"],["Jugo de limón amarillo","1 oz"],["Jarabe natural","3/4 oz"],["Agua mineral","5 oz"]],
+ gar:[["Rueda de limón amarillo",""]],
+ pasos:["Llena el vaso de hielo.","Sirve yuzu, limón y jarabe.","Completa con agua mineral y una vuelta suave.","Rueda de limón amarillo."],
+ crit:["Mismas proporciones que la Margarita Yuzu, sin tequila."],
+ nota:"Fijada por Fernando el 12 dic. Costo ~27%."},
+{id:"margarita-casa",n:"Margarita de la casa",cat:"bottomless",p:"Bottomless",c:"#DDE9C8",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Tequila Cabrito","1 1/2 oz"],["Jugo de limón","1 oz"],["Jarabe natural","3/4 oz"]],
+ gar:[["Escarchado de sal en medio borde",""]],
+ pasos:["Escarcha medio borde y llena de hielo.","Agita tequila, limón y jarabe con hielo 10 segundos.","Cuela sobre el hielo."],
+ crit:["Solo para el Bottomless: no está en la carta y no se vende suelta."],
+ rev:[CONF]},
+{id:"mezcalita-casa",n:"Mezcalita de la casa",cat:"bottomless",p:"Bottomless",c:"#CFE0C8",vaso:"rocas",tam:"Vaso old fashioned",tec:"Shake",hielo:"Hielo nuevo en cubos",
+ ing:[["Mezcal de la casa","1 1/2 oz"],["Jugo de limón","1 oz"],["Jarabe natural","3/4 oz"]],
+ gar:[["Escarchado de sal de gusano en medio borde",""]],
+ pasos:["Escarcha medio borde y llena de hielo.","Agita mezcal, limón y jarabe con hielo 10 segundos.","Cuela sobre el hielo."],
+ crit:["Solo para el Bottomless: no está en la carta y no se vende suelta."],
+ rev:[CONF]},
+{id:"jarabe-natural",n:"Jarabe natural",cat:"prep",p:"",c:"#F6F0E2",vaso:"botella",tam:"Botella rotulada",tec:"Disolver en caliente",hielo:"",
+ ing:[["Azúcar refinada","1 kg"],["Agua caliente","1 l"]],
+ gar:[],
+ pasos:["Disuelve el azúcar en el agua caliente moviendo hasta que quede transparente.","Deja enfriar, embotella y rotula con la fecha.","Refrigera."],
+ crit:["Dura 2 semanas en refrigeración. Si se ve turbio, se tira."],
+ rev:[CONF]},
+{id:"jarabe-jamaica",n:"Jarabe de jamaica especiada",cat:"prep",p:"",c:"#B03A5E",vaso:"botella",tam:"Rinde unos 1.2 l",tec:"Infusión",hielo:"",
+ ing:[["Agua","1 l"],["Cáscara de piña lavada","150 g"],["Pulpa de piña en cubos","200 g"],["Canela en raja","5 g"],["Clavo de olor","4 piezas"],["Flor de jamaica enjuagada","40 g"],["Chile ancho tostado, sin semillas","1 pieza"],["Azúcar","600 g"],["Ácido cítrico","4 g"],["Sal","1 pizca"]],
+ gar:[],
+ pasos:["Hierve el agua con la cáscara, la pulpa de piña, la canela y el clavo 10 minutos a fuego bajo.","Apaga. Agrega la jamaica y el ancho, tapa y deja reposar 15 minutos (más tiempo amarga).","Cuela presionando los sólidos y disuelve el azúcar en caliente.","Ya frío: ácido cítrico y sal. Embotella y rotula con la fecha."],
+ crit:["Dura 10 a 14 días en frío. Si huele a tepache, se tira.","Haz lotes chicos: la piña fresca fermenta."],
+ rev:["Receta propuesta el 10 dic: confirmar en la prueba de barra."]},
+{id:"jugo-fluffy",n:"Jugo fluffy",cat:"prep",p:"",c:"#F6B46A",vaso:"botella",tam:"Extractor Breville",tec:"Extracción al momento",hielo:"",
+ ing:[["Naranja, toronja o piña lavada y pelada","lo justo para el trago"]],
+ gar:[],
+ pasos:["Corta la fruta para que entre en el extractor.","Extrae justo antes de servir: la espuma es lo que se vende.","Sirve de inmediato y lava el extractor al cerrar."],
+ crit:["Nunca se extrae por adelantado ni se guarda en jarra."]}
+];
+const BRULES=[
+["399 por persona, 1.5 horas, con alimentos.","Se anota la hora de inicio en la comanda. Al pasar 1.5 horas ya no se rellena."],
+["Entra: Aperol, Campari o Bianco Spritz, margarita o mezcalita de la casa.","Ningún otro trago de la carta entra al Bottomless."],
+["Un trago a la vez por persona.","Se rellena cuando el vaso está vacío o casi vacío. No se adelantan rondas."],
+["No se comparte.","Lo paga cada persona que toma de la barra sin fondo."],
+["La margarita y la mezcalita de la casa son solo para el Bottomless.","Llevan Cabrito y mezcal de la casa; no están en la carta y no se venden sueltas."]];
+const RULES=[
+["No descongeles pulpas con agua caliente.","Favorece bacterias y quema el sabor. Agua fría o refrigerador."],
+["No uses el vaso como pala para el hielo.","Si se rompe no hay forma de distinguir vidrio de hielo y hay que tirar todo."],
+["No humedezcas el borde de la copa hundiéndola en el hielo.","Mismo riesgo que el punto anterior."],
+["No tomes hielo ni ingredientes con las manos.","Siempre pinza o pala."],
+["No pongas los dedos en la mitad de arriba del vaso.","La mitad de abajo es del bartender; la de arriba, del cliente."],
+["No empieces el turno sin probar tus ingredientes.","El jugo puede estar más amargo o un jarabe pasado. Prueba y ajusta."],
+["No rompas los bloques de hielo tirando la bolsa al piso.",""],
+["No enfríes botellas sobre el hielo de los tragos.","Contamina. Usa una hielera aparte."],
+["No quites la tapa del vaso de la licuadora.","Mueve siempre el vaso tapado."],
+["No dejes nada sin rotular.","Fecha en cada jarabe, jugo y prep."],
+["No agites por agitar.","Cada familia de coctel se agita distinto."],
+["No dejes de revisar las fechas de caducidad.","Sobre todo jugos, fresas y jarabes con fruta."],
+["No cierres sin desinfectar herramientas y estación.","Cloro con agua fría, cada noche al cerrar."],
+["No creas que ya lo sabes todo.","Respeta a tu equipo y a quien tienes enfrente."],
+["No olvides que los cocteles son para los clientes.","Tu favorito no es el de todos."],
+["No olvides que el alcohol es una droga.","Sé amable sin perderlo de vista."]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+R.forEach(r=>{r.rev=r.rev||[];r.crit=r.crit||[];r.gar=r.gar||[]});
+const BY=Object.fromEntries(R.map(r=>[r.id,r]));const PREP=R.filter(r=>r.cat==="prep");
+let cat=store.get("mar-rec-cat","all"),mult=1,qcat="all";if(cat!=="all"&&!CATN[cat])cat="all";
+
+// vasos dibujados
+const GL={
+rocas:{o:"M14 30 L86 30 L82 112 Q50 118 18 112 Z",l:"M17 52 L83 52 L81 108 Q50 114 19 108 Z"},
+highball:{o:"M24 8 L76 8 L73 116 Q50 121 27 116 Z",l:"M25 30 L75 30 L72.5 112 Q50 117 27.5 112 Z"},
+copa:{o:"M10 24 L90 24 Q86 62 50 64 Q14 62 10 24 Z M48 64 L52 64 L52 110 L48 110 Z M30 112 Q50 106 70 112 Z",l:"M14 34 L86 34 Q80 58 50 60 Q20 58 14 34 Z"},
+vino:{o:"M24 8 L76 8 Q82 58 50 70 Q18 58 24 8 Z M48 70 L52 70 L52 110 L48 110 Z M30 112 Q50 106 70 112 Z",l:"M22 28 L78 28 Q78 56 50 66 Q22 56 22 28 Z"},
+globo:{o:"M20 10 L80 10 Q94 50 72 70 Q50 82 28 70 Q6 50 20 10 Z M48 78 L52 78 L52 110 L48 110 Z M30 112 Q50 106 70 112 Z",l:"M15 34 L85 34 Q88 56 70 68 Q50 78 30 68 Q12 56 15 34 Z"},
+sakera:{o:"M42 6 L58 6 L58 22 Q78 40 76 78 Q74 112 50 114 Q26 112 24 78 Q22 40 42 22 Z",l:"M27 56 L73 56 Q76 78 74 92 Q70 110 50 111 Q30 110 26 92 Q24 78 27 56 Z"},
+tarro:{o:"M18 14 L76 14 L74 116 Q47 120 20 116 Z M76 36 Q98 38 96 66 Q94 92 75 92 L75 84 Q88 82 88 66 Q89 46 76 44 Z",l:"M19 36 L75 36 L73.5 112 Q47 116 20.5 112 Z"},
+cognac:{o:"M22 20 L78 20 Q94 60 68 78 Q50 86 32 78 Q6 60 22 20 Z M48 84 L52 84 L52 110 L48 110 Z M30 112 Q50 106 70 112 Z",l:"M17 44 L83 44 Q86 64 66 74 Q50 80 34 74 Q14 64 17 44 Z"},
+botella:{o:"M40 4 L60 4 L60 26 Q78 36 78 54 L78 112 Q50 118 22 112 L22 54 Q22 36 40 26 Z",l:"M23 60 L77 60 L77 109 Q50 114 23 109 Z"}};
+function glass(r,big){const g=GL[r.vaso]||GL.rocas;const id="g"+r.id+(big?"b":"");return `<svg viewBox="0 0 100 124" aria-hidden="true"><defs><clipPath id="${id}"><path d="${g.o}"/></clipPath></defs><path d="${g.l}" fill="${r.c}" clip-path="url(#${id})"/><path d="${g.o}" fill="none" stroke="${big?"#F6F0E2":"currentColor"}" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/></svg>`}
+
+function frac(x){const w=Math.floor(x+1e-9),r=x-w,qs=[[0,""],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[2/3,"2/3"],[.75,"3/4"],[1,""]];let b=qs[0];for(const q of qs)if(Math.abs(q[0]-r)<Math.abs(b[0]-r))b=q;const W=b[0]===1?w+1:w;return (W?W+(b[1]?" ":""):"")+(b[1]||(W?"":"0"))}
+function parseQ(s){const m=String(s).match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)\s*(.*)$/);if(!m)return null;let v=0;for(const p of m[1].split(/\s+/)){if(p.includes("/")){const[a,b]=p.split("/");v+=a/b}else v+=parseFloat(p.replace(",","."))}return{v,u:m[2]}}
+function qty(s,k){const p=parseQ(s);if(!p||!p.v)return esc(s||"");const v=p.v*k,u=p.u;let main,sub="";
+ if(/^oz\b/i.test(u)){main=frac(v)+" oz";sub=Math.round(v*30)+" ml"}
+ else if(/^(g|ml|kg|l)$/i.test(u))main=(+v.toFixed(2)).toLocaleString("es-MX")+" "+u;
+ else main=(Number.isInteger(v)?v:frac(v))+(u?" "+u:"");
+ return esc(main)+(sub?"<small>"+sub+"</small>":"")}
+function prepLink(name){const n=norm(name);const p=PREP.find(p=>n.includes(norm(p.n)));return p?`<a href="#${p.id}">${esc(name)}</a>`:esc(name)}
+const usedBy=p=>R.filter(r=>r.cat!=="prep"&&r.ing.some(i=>norm(i[0]).includes(norm(p.n))));
+function card(r){return `<button class="card" data-id="${r.id}">${glass(r)}<div><h3>${esc(r.n)}</h3><p>${esc([r.tam,r.tec].filter(Boolean).join(" · "))}</p>${r.rev.length?`<span class="tag">Por confirmar</span>`:""}</div></button>`}
+
+function renderChips(){const n=c=>R.filter(r=>c==="all"||r.cat===c).length;$("#chips").innerHTML=[["all","Todas"],...CATS].map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}">${esc(l.replace("Prep: jarabes y jugos","Prep"))}<i>${n(k)}</i></button>`).join("")}
+function renderList(){const q=norm($("#q").value.trim());const hit=r=>!q||norm(r.n).includes(q)||r.ing.some(i=>norm(i[0]).includes(q));
+ const html=CATS.filter(([k])=>cat==="all"||cat===k).map(([k,l])=>{const xs=R.filter(r=>r.cat===k&&hit(r));return xs.length?`<div class="sec"><h2>${esc(l)}</h2><span>${xs.length}</span></div><div class="grid">${xs.map(card).join("")}</div>`:""}).join("");
+ $("#list").innerHTML=html||`<p class="empty">Nada con “${esc($("#q").value)}”. Prueba con otra palabra o en “Todas”.</p>`}
+
+function visible(){const o=CATS.map(c=>c[0]);return R.filter(r=>cat==="all"||r.cat===cat).sort((a,b)=>o.indexOf(a.cat)-o.indexOf(b.cat))}
+function openSpec(id){const r=BY[id];if(!r)return;const list=visible(),i=list.indexOf(r);
+ const meta=[r.tam,r.tec&&"Técnica: "+r.tec,r.hielo].filter(Boolean);
+ $("#sheet").innerHTML=`<div class="sh-top"><button class="x" id="close">← Volver</button><span style="color:var(--soft);font-size:14px">${esc(CATN[r.cat])}</span><div class="nav"><button id="prev" aria-label="Anterior" ${i<=0?"disabled":""}>‹</button><button id="next" aria-label="Siguiente" ${i<0||i>=list.length-1?"disabled":""}>›</button></div></div>
+ <article class="spec"><div><div class="art">${glass(r,1)}${r.p?`<span class="pr">${esc(r.p)}</span>`:""}</div></div>
+ <div><p class="kick">${esc(CATN[r.cat])}</p><h2 id="sh-name">${esc(r.n)}</h2>${meta.length?`<div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}
+ ${r.nota?`<p class="note">${esc(r.nota)}</p>`:""}${r.cat==="prep"&&usedBy(r).length?`<p class="note">Se usa en: ${usedBy(r).map(x=>`<a href="#${x.id}">${esc(x.n)}</a>`).join(", ")}</p>`:""}
+ <div class="blk"><h3><span>Ingredientes</span><span class="mult" role="group" aria-label="Preparar para">${r.cat==="prep"?"Lotes":"Tragos"} ${[1,2,4,8].map(k=>`<button data-k="${k}" aria-pressed="${mult===k}">×${k}</button>`).join("")}</span></h3><table class="tbl"><tbody>${r.ing.map(([n,m])=>`<tr><td>${prepLink(n)}</td><td class="q">${qty(m,mult)}</td></tr>`).join("")}</tbody></table></div>
+ ${r.gar.length?`<div class="blk"><h3>Garnitura</h3><table class="tbl"><tbody>${r.gar.map(([n,m])=>`<tr><td>${esc(n)}</td><td class="q">${esc(m)}</td></tr>`).join("")}</tbody></table></div>`:""}
+ <div class="blk"><h3>Preparación</h3><ol class="steps">${r.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
+ ${r.crit.length?`<div class="crit"><h3>Lo que no puede fallar</h3><ul>${r.crit.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`:""}
+ ${r.rev.length?`<div class="flag"><b>Por confirmar</b><ul>${r.rev.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`:""}
+ </div></article>`;
+ const sh=$("#sheet");sh.hidden=false;sh.scrollTop=0;document.body.style.overflow="hidden";sh.focus({preventScroll:true});
+ $("#close").onclick=()=>go(store.get("mar-rec-view","recetas"));
+ $("#prev").onclick=()=>i>0&&go(list[i-1].id);$("#next").onclick=()=>i<list.length-1&&go(list[i+1].id);
+ sh.querySelectorAll(".mult button").forEach(b=>b.onclick=()=>{mult=+b.dataset.k;openSpec(r.id)})}
+function closeSpec(){$("#sheet").hidden=true;document.body.style.overflow="";mult=1}
+function go(h){if(location.hash!=="#"+h)location.hash=h;else route()}
+
+let deck=[],di=0,shown=false,sc=store.get("mar-rec-score",{ok:0,rep:0});
+function buildDeck(){deck=R.filter(r=>r.cat!=="prep"&&r.cat!=="sake"&&(qcat==="all"||r.cat===qcat));for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}di=0;shown=false}
+function renderFlash(){const qc=[["all","Toda la barra"],...CATS.filter(([k])=>!["prep","sake"].includes(k))];
+ $("#qchips").innerHTML=qc.map(([k,l])=>`<button class="chip" data-q="${k}" aria-pressed="${qcat===k}">${esc(l)}</button>`).join("");
+ $("#score").textContent=`${sc.ok} sabidas · ${sc.rep} a repasar`;
+ const r=deck[di];if(!r){$("#flash").innerHTML=`<div class="in"><p>No hay fichas en esta familia.</p></div>`;return}
+ $("#flash").innerHTML=`<div class="art">${glass(r,1)}</div><div class="in"><p class="kick">${esc(CATN[r.cat])} · ${di+1} de ${deck.length}</p><h2>${esc(r.n)}</h2><p class="ask">¿Qué lleva, en qué vaso y con qué técnica? Dilo en voz alta y voltea la ficha.</p>
+ ${shown?`<div class="ans"><div class="meta">${[r.tam,r.tec].filter(Boolean).map(m=>`<span>${esc(m)}</span>`).join("")}</div><table class="tbl"><tbody>${r.ing.map(([n,m])=>`<tr><td>${esc(n)}</td><td class="q">${qty(m,1)}</td></tr>`).join("")}</tbody></table>${r.gar.length?`<p style="color:var(--soft)">Garnitura: ${esc(r.gar.map(g=>g[0]).join(", "))}</p>`:""}</div>
+ <div class="btns"><button class="btn cor" data-a="ok">La sé</button><button class="btn" data-a="rep">Repasar</button><button class="btn" data-a="ver">Ver ficha</button></div>`:`<div class="btns"><button class="btn pri" data-a="show">Voltear ficha</button><button class="btn" data-a="skip">Otra</button></div>`}</div>`}
+
+function route(){const h=decodeURIComponent(location.hash.slice(1))||store.get("mar-rec-view","recetas");
+ if(BY[h]){openSpec(h);return}closeSpec();const v=["recetas","bottomless","repasar","reglas","revisar"].includes(h)?h:"recetas";store.set("mar-rec-view",v);
+ document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+v);$("#hero").hidden=v!=="recetas";
+ document.querySelectorAll(".tabs a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(v==="repasar"){if(!deck.length)buildDeck();renderFlash()}}
+
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)return go(c.dataset.id);
+ const ch=e.target.closest("[data-c]");if(ch){cat=ch.dataset.c;store.set("mar-rec-cat",cat);renderChips();renderList();return}
+ const qq=e.target.closest("[data-q]");if(qq){qcat=qq.dataset.q;buildDeck();renderFlash();return}
+ const a=e.target.closest("[data-a]");if(a){const t=a.dataset.a;if(t==="show")shown=true;else if(t==="ver")return go(deck[di].id);else{if(t==="ok")sc.ok++;if(t==="rep")sc.rep++;store.set("mar-rec-score",sc);di=(di+1)%deck.length;if(di===0)buildDeck();shown=false}renderFlash()}});
+$("#q").addEventListener("input",renderList);
+document.addEventListener("keydown",e=>{if($("#sheet").hidden)return;if(e.key==="Escape")$("#close").click();if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
+addEventListener("hashchange",route);
+
+$("#rules").innerHTML=RULES.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+$("#brules").innerHTML=BRULES.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+const bl=["aperol-spritz","campari-spritz","bianco-spritz","margarita-casa","mezcalita-casa"].map(id=>BY[id]);
+$("#blist").innerHTML=`<div class="sec"><h2>Lo que entra</h2><span>${bl.length}</span></div><div class="grid">${bl.map(card).join("")}</div>`;
+const rv=R.filter(r=>r.rev.length);$("#nrev").textContent=rv.length;$("#revc").textContent=rv.length+" fichas";
+$("#rev").innerHTML=rv.map(r=>`<div class="row"><div><a href="#${r.id}">${esc(r.n)}</a><ul>${r.rev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><span class="pg">${esc(CATN[r.cat])}</span></div>`).join("");
+$("#vcount").textContent=R.filter(r=>r.cat!=="prep").length+" tragos · "+PREP.length+" preps · 12 dic 2026";
+renderChips();renderList();route();
+}
+</script>
+</body>
+</html>
